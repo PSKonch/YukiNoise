@@ -8,6 +8,7 @@ from sqlalchemy import ForeignKey, Index, func
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from yn.modules.lyrics.model import Lyrics
 from yn.shared.database import Base
 
 if TYPE_CHECKING:
@@ -46,6 +47,12 @@ class Track(Base):
     deleted_at: Mapped[datetime | None] = mapped_column(nullable=True)
 
     # Relationships
+    lyrics: Mapped["Lyrics | None"] = relationship(
+        "Lyrics",
+        back_populates="track",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
     release: Mapped["Release"] = relationship("Release", back_populates="tracks")
     playlists: Mapped[list["PlaylistTrack"]] = relationship(
         "PlaylistTrack", back_populates="track"

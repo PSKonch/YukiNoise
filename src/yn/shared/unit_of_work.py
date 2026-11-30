@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from yn.modules.discovery.repository import TrackEmbeddingRepository
     from yn.modules.follows.repository import FollowRepository
     from yn.modules.likes.repository import LikeRepository
+    from yn.modules.lyrics.repository import LyricsRepository
     from yn.modules.notifications.repository import NotificationRepository
     from yn.modules.playlists.repository import PlaylistsRepository
     from yn.modules.posts.repository import PostRepository
@@ -31,6 +32,7 @@ class UnitOfWork:
         self._commentaries_repo: "CommentaryRepository | None" = None
         self._follows_repo: "FollowRepository | None" = None
         self._likes_repo: "LikeRepository | None" = None
+        self._lyrics_repo: "LyricsRepository | None" = None
         self._playlists_repo: "PlaylistsRepository | None" = None
         self._posts_repo: "PostRepository | None" = None
         self._releases_repo: "ReleaseRepository | None" = None
@@ -99,6 +101,14 @@ class UnitOfWork:
             LikeRepository = getattr(repo_mod, "LikeRepository")
             self._likes_repo = LikeRepository(self._session)
         return self._likes_repo
+
+    @property
+    def lyrics(self) -> "LyricsRepository":
+        if self._lyrics_repo is None:
+            from yn.modules.lyrics.repository import LyricsRepository
+
+            self._lyrics_repo = LyricsRepository(self._session)
+        return self._lyrics_repo
 
     @property
     def playlists(self) -> "PlaylistsRepository":

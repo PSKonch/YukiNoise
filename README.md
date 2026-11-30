@@ -73,6 +73,29 @@ available, then run `pytest tests/modules/discovery/test_postgres.py`.
 - Release covers are queued through Taskiq and uploaded to MinIO in the worker.
 - Scheduled releases are handled by the Taskiq scheduler; run it with `taskiq scheduler yn.tasks.scheduler:scheduler yn.tasks`.
 
+## Track lyrics
+
+Apply the migration with `./venv/bin/alembic upgrade head` before restarting the API.
+Each track has at most one lyrics record. Only the release owner can create, replace
+or delete it, including on draft releases. Featured artists do not receive edit access.
+Public reads and search exclude drafts, future scheduled releases, and deleted tracks,
+releases or artists. Owners can read draft lyrics through the authenticated route.
+
+- `GET /tracks/{track_id}/lyrics` and `GET /lyrics/{lyrics_id}`: public lyrics.
+- `GET /lyrics/search?query=снег&limit=20&offset=0`: ranked English/Russian full-text search.
+- `GET /tracks/me/{track_id}/lyrics`: owner read, including drafts.
+- `POST /tracks/{track_id}/lyrics`: create (201); duplicates return 409.
+- `PUT /lyrics/{lyrics_id}`: replace the complete content.
+- `DELETE /lyrics/{lyrics_id}`: delete (204).
+
+For vocals, send `{"lang": "ru", "text": "Тихий снег\nНовый день", "is_instrumental": false}`.
+Language is optional; text must be nonblank and at most 100,000 characters.
+For an instrumental track, send `{"is_instrumental": true}` without text or language.
+`PUT` replaces all content; omitted text and language are cleared.
+
+Run `./venv/bin/pytest tests/modules/lyrics`. PostgreSQL integration tests use
+`YUKINOISE_TEST_PG_DSN` pointing to an isolated test database.
+
 ## Featured artists
 
 Apply the migration with `./venv/bin/alembic upgrade head`.

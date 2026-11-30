@@ -16,6 +16,7 @@ from yn.modules.discovery.route import router as discovery_router
 from yn.modules.feed.route import router as feed_router
 from yn.modules.follows.route import router as follows_router
 from yn.modules.likes.route import router as likes_router
+from yn.modules.lyrics.route import router as lyrics_router
 from yn.modules.notifications.kafka import router as notifications_kafka_router
 from yn.modules.notifications.route import router as notifications_router
 from yn.modules.playback.deps import (
@@ -129,6 +130,7 @@ app.include_router(users_router)
 app.include_router(artists_router)
 app.include_router(follows_router)
 app.include_router(likes_router)
+app.include_router(lyrics_router)
 app.include_router(playback_router)
 app.include_router(playlists_router)
 app.include_router(posts_router)
