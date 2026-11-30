@@ -15,6 +15,7 @@ from yn.modules.auth import model as _auth_model  # noqa: F401
 from yn.modules.commentaries import model as _commentaries_model  # noqa: F401
 from yn.modules.follows import model as _follows_model  # noqa: F401
 from yn.modules.likes import model as _likes_model  # noqa: F401
+from yn.modules.lyrics import model as _lyrics_model  # noqa: F401
 from yn.modules.notifications import model as _notifications_model  # noqa: F401
 from yn.modules.playlists import model as _playlists_model  # noqa: F401
 from yn.modules.posts import model as _posts_model  # noqa: F401
